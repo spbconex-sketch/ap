@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="description" content="سامانه مدیریت بناگر"><meta name="theme-color" content="#14263d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بناگر"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>سامانه مدیریت بناگر</title>
+<link rel="stylesheet" href="css/app.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14263d"/><rect x="14" y="14" width="36" height="36" fill="#ef7d32"/><rect x="14" y="14" width="36" height="36" fill="#c9a227" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="13" fill="#14263d"/><text x="32" y="38" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">ب</text></symbol></svg>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="lock"><div class="lk"><span class="lgx"></span><h1>بناگر</h1><p id="lm"></p>
+<input id="un" placeholder="نام کاربری" autocomplete="username" autocapitalize="none" dir="ltr" hidden><input id="pw" type="password" placeholder="رمز عبور" autocomplete="current-password"><input id="pw2" type="password" placeholder="تکرار رمز عبور" hidden autocomplete="new-password">
+<button id="go"></button><button id="fp" class="gh" hidden>👆 ورود با اثر انگشت</button><div id="err"></div><details><summary>📖 راهنمای ورود</summary>۱) اولین بار رمز موقت را وارد کنید؛ سپس نام کاربری و رمز دائمی مدیر را تعیین می‌کنید. همکاران با نام کاربری و رمزی که مدیر برایشان ثبت کرده وارد می‌شوند.<br>۲) پس از ورود، از «تنظیمات» گزینه «فعال‌سازی اثر انگشت» را بزنید؛ دفعه بعد با اثر انگشت وارد می‌شوید.<br>۳) اگر اثر انگشت نیامد: قفل صفحه و اثر انگشت گوشی باید فعال باشد و برنامه با آدرس https باز شده باشد. رمز همیشه پشتیبان است.<br>۴) پس از ۵ رمز اشتباه، ۳۰ ثانیه ورود بسته می‌شود.<br>۵) فراموشی رمز: دکمه «بازنشانی» همه داده‌ها را پاک می‌کند؛ پس مرتب پشتیبان بگیرید.</details><button id="rs" class="gh" style="font-size:11px;padding:8px;margin-top:10px" hidden>بازنشانی (حذف رمز و داده‌ها)</button></div></div>
+<div id="app" hidden>
+<header><div class="top"><div class="br"><span class="lgx"></span><div>بناگر<small>سامانه یکپارچه مدیریت و اتوماسیون</small></div></div><button class="sm s" onclick="lockUI()">🔒 قفل</button></div>
+<div class="gr"><span id="dt"></span><b id="hi"></b><span id="hr"></span></div></header>
+<main>
+<section class="pgx on" id="home"><div class="sh"><h2>نمای کلی سازمان</h2></div><div class="g" id="m"></div>
+<div class="sh"><h2>وضعیت اقدامات</h2></div><div class="pn row" id="dn"></div>
+<div class="sh"><h2>پیشرفت پروژه‌ها</h2><button class="sm" onclick="go('projects')">ویرایش</button></div><div class="pn" id="hb"></div>
+<div class="sh"><h2>اقدامات پیش‌رو</h2></div><div class="pn" id="ht"></div></section>
+<section class="pgx" id="tasks"><div class="sh"><h2>اقدامات و پیگیری‌ها</h2></div><div class="pn">
+<label>عنوان اقدام</label><input id="tt"><div class="g"><div><label>مسئول</label><input id="to" list="unl"></div><div><label>موعد</label><input id="td" readonly placeholder="انتخاب تاریخ شمسی" onclick="pick('td')"></div></div>
+<label>مرتبط با شخص / شرکت</label><input id="tp"><button onclick="addT()">ثبت اقدام</button></div><div class="pn" id="tl"></div></section>
+<section class="pgx" id="contacts"><div class="sh"><h2>CRM | مخاطبین</h2></div><div class="pn">
+<input id="cq" placeholder="🔍 جستجو..." oninput="render()"><label>نام</label><input id="cn"><div class="g"><div><label>سمت</label><input id="cr"></div><div><label>تلفن</label><input id="cph" type="tel"></div></div>
+<label>یادداشت آخرین ارتباط</label><input id="cnt"><button onclick="addC()">ثبت مخاطب</button></div><div class="pn" id="cl"></div></section>
+<section class="pgx" id="projects"><div class="sh"><h2>پروژه‌ها و قراردادها</h2></div><div class="pn"><b>➕ ثبت پروژه / قرارداد جدید</b><label>نام پروژه</label><input id="jn"><div class="g"><div><label>کارفرما</label><input id="jc"></div><div><label>مبلغ قرارداد (تومان)</label><input id="jv" type="number"></div><div><label>تاریخ شروع</label><input id="ja" readonly placeholder="انتخاب تاریخ" onclick="pick('ja')"></div><div><label>تاریخ پایان</label><input id="jb" readonly placeholder="انتخاب تاریخ" onclick="pick('jb')"></div></div><label>مسئول پروژه</label><input id="jo" list="unl"><button onclick="addP()">ثبت پروژه</button></div><div id="pl"></div></section>
+<section class="pgx" id="cal"><div class="sh"><h2>تقویم شمسی</h2></div><div class="pn"><div id="cg"></div></div><div class="pn" id="cd"></div></section>
+<section class="pgx" id="ai"><div class="sh"><h2>🧠 هسته هوشمند بناگر</h2><span class="pill">صوتی · خودکار</span></div>
+<div class="pn"><div id="chat" style="min-height:120px;max-height:300px;overflow:auto"><div class="ba">سلام! بنویسید یا با 🎤 بگویید؛ مثلاً:
+«اقدام جدید تماس با رامپکو فردا»
+«هزینه ۵ میلیون تومان خرید لوازم»
+«پروژه جدید برج نیک»</div></div><div class="row" style="margin-top:8px"><input id="ci" placeholder="دستور خود را بنویسید..." onkeydown="if(event.key==='Enter')send()" style="margin:0"><button id="mc" aria-label="ورودی صوتی" onclick="mic()">🎤</button><button aria-label="ارسال" onclick="send()">➤</button></div></div>
+<div class="pn"><b>🔌 اتصال هوش مصنوعی (اختیاری)</b><p class="mu">بدون اتصال، دستیار با تحلیل داخلی و رایگان کار می‌کند. برای فهم آزادتر زبان، کلید رایگان Gemini را از aistudio.google.com/apikey بگیرید. کلید فقط روی همین گوشی ذخیره می‌شود و متن دستور شما به همان سرویس ارسال می‌شود.</p><select id="ap"><option value="gemini">Gemini (Google)</option><option value="claude">Claude (Anthropic)</option></select><input id="ak" type="password" placeholder="کلید API" dir="ltr"><input id="am" placeholder="نام مدل (اختیاری)" dir="ltr"><button onclick="saveAI()">ذخیره اتصال</button></div>
+<div class="pn"><b>⚙️ خودکارسازی</b><div class="ck" style="flex-direction:column;margin-top:8px"><label><input type="checkbox" id="a1" onchange="au()"> پس از صدور نامه، اقدام «پیگیری» برای ۳ روز بعد بساز</label><label><input type="checkbox" id="a2" onchange="au()"> هنگام ورود، خلاصه اقدامات امروز را نشان بده</label><label><input type="checkbox" id="a3" onchange="au()"> با ۱۰۰٪ پیشرفت، وضعیت پروژه خودکار «تکمیل‌شده» شود</label></div></div>
+<div class="pn"><b>🧪 خودآزمایی و عیب‌یابی</b><p class="mu">همه بخش‌های مهم (تقویم، رمز، اثر انگشت، صدا، نصب) را آزمایش می‌کند.</p><button onclick="selfTest()">اجرای آزمایش</button><div id="st"></div></div>
+<div class="pn"><b>💡 ایده‌ها و درخواست قابلیت</b><input id="bi" placeholder="چه قابلیتی اضافه شود؟"><div class="row"><button onclick="addB()">ثبت ایده</button><button class="s" onclick="cpB()">کپی برای Claude</button></div><div id="bl"></div></div>
+<div class="pn"><div class="row"><b>🪲 خطاهای ثبت‌شده</b><button class="sm s" onclick="localStorage.removeItem('bn3_err');render()">پاک‌کردن</button></div><div id="el"></div></div></section>
+<section class="pgx" id="fin"><div class="sh"><h2>امور مالی</h2><span class="pill">درآمد و هزینه</span></div><div class="g" id="fs"></div><div class="pn" style="margin-top:12px">
+<div class="g"><div><label>نوع</label><select id="fkd"><option value="in">درآمد</option><option value="out">هزینه</option></select></div><div><label>مبلغ (تومان)</label><input id="fam" type="number" min="0"></div></div>
+<label>شرح</label><input id="fnm"><label>پروژه (اختیاری)</label><select id="fpr"></select><button onclick="addF()">ثبت تراکنش</button></div><div class="pn" id="fl"></div></section>
+<section class="pgx" id="tools"><div class="sh"><h2>ابزارهای محاسباتی</h2><span class="pill">برآورد اولیه</span></div>
+<div class="pn"><b>حجم و وزن بتن پیش‌ساخته</b><div class="g"><div><label>طول (m)</label><input id="c1" type="number" step="any"></div><div><label>عرض (m)</label><input id="c2" type="number" step="any"></div><div><label>ضخامت (m)</label><input id="c3" type="number" step="any"></div><div><label>تعداد قطعه</label><input id="c4" type="number" value="1"></div></div><label>چگالی (kg/m³)</label><input id="c5" type="number" value="2400"><button onclick="calc1()">محاسبه</button><p id="r1" class="mu"></p></div>
+<div class="pn"><b>تعداد ساندویچ پانل</b><div class="g"><div><label>مساحت پوشش (m²)</label><input id="p1" type="number" step="any"></div><div><label>درصد ضایعات</label><input id="p4" type="number" value="5"></div><div><label>عرض مفید پانل (m)</label><input id="p2" type="number" step="any" value="1"></div><div><label>طول پانل (m)</label><input id="p3" type="number" step="any"></div></div><button onclick="calc2()">محاسبه</button><p id="r2" class="mu"></p></div>
+<div class="pn"><b>برآورد هزینه از متراژ</b><div class="g"><div><label>متراژ (m²)</label><input id="u1" type="number" step="any"></div><div><label>قیمت واحد (تومان)</label><input id="u2" type="number"></div></div><button onclick="calc3()">محاسبه</button><p id="r3" class="mu"></p></div>
+<p class="mu">این ابزارها فقط برآورد اولیه‌اند و جایگزین محاسبات مهندسی و طراحی نیستند.</p></section>
+<section class="pgx" id="letters"><div class="sh"><h2>نامه‌های رسمی | معرفی‌نامه</h2></div><div class="pn">
+<label>شرکت مقصد</label><input id="lc" placeholder="مثلاً شرکت ..."><label>معرفی‌شوندگان (هر خط: نام – سمت)</label><textarea id="lp" rows="4"></textarea>
+<label>شماره بایگانی امروز (خالی = خودکار)</label><input id="ln" type="number" min="1"><div class="row"><button onclick="issue()">صدور نامه</button><button class="s" onclick="team()">تیم چهارنفره</button></div></div>
+<div id="pp"></div><div id="pr" hidden><button class="s" style="width:100%;margin-bottom:12px" onclick="print()">🖨️ چاپ / ذخیره PDF</button></div>
+<div class="sh"><h2>دفتر بایگانی و پیگیری</h2></div><div class="pn" id="ar"></div></section>
+<section class="pgx" id="settings"><div class="sh"><h2>امنیت و تنظیمات</h2></div><div class="pn"><b>ورود با اثر انگشت</b><p class="mu" id="bs"></p><button id="bb" onclick="bioT()"></button></div>
+<div class="pn"><b>تغییر رمز عبور</b><input id="po" type="password" placeholder="رمز فعلی"><input id="pn" type="password" placeholder="رمز جدید (حداقل ۸ نویسه)"><button onclick="cp()">تغییر رمز</button></div>
+<div class="pn"><b>پشتیبان‌گیری</b><p class="mu">داده‌ها فقط روی همین دستگاه ذخیره می‌شوند و بین گوشی‌ها همگام نیستند.</p><button class="s" onclick="exp()">دریافت نسخه پشتیبان</button><label>بازیابی از فایل پشتیبان</label><input type="file" accept="application/json" onchange="imp(this.files[0])"></div>
+<div class="pn" id="um" hidden><b>👥 کاربران و دسترسی‌ها</b><p class="mu">برای هر همکار نام کاربری و رمز بسازید و بخش‌های مجاز را تیک بزنید. کاربران فقط روی همین دستگاه ثبت می‌شوند.</p><div id="ulist"></div>
+<input id="nu" placeholder="نام کاربری (انگلیسی)" dir="ltr" autocapitalize="none"><input id="nn" placeholder="نام و نام خانوادگی"><input id="nt" placeholder="سمت"><input id="np" type="password" placeholder="رمز (حداقل ۸ نویسه)"><select id="nr"><option value="user">کاربر (فقط بخش‌های تیک‌خورده)</option><option value="admin">مدیر (دسترسی کامل)</option></select><div class="ck" id="pcs"></div><button onclick="addU()">ثبت کاربر</button></div>
+<div class="pn"><b>🖼️ لوگوی شرکت</b><p class="mu">لوگو در صفحه ورود، سربرگ برنامه و نامه‌ها نمایش داده می‌شود (ترجیحاً PNG مربعی با زمینه شفاف).</p><input type="file" accept="image/*" onchange="logoUp(this.files[0])"><button class="s" onclick="logoDel()">بازگشت به لوگوی پیش‌فرض</button></div>
+<div class="pn"><b>📲 نصب روی صفحه اصلی</b><p class="mu" id="is"></p><button id="ib" hidden>نصب برنامه</button>
+<details><summary>اندروید (Chrome)</summary>لینک برنامه را در Chrome باز کنید ← منوی ⋮ ← «Install app» یا «افزودن به صفحه اصلی» ← تأیید. آیکون روی صفحه اصلی می‌نشیند و برنامه تمام‌صفحه و بدون نوار آدرس باز می‌شود.</details>
+<details><summary>آیفون (Safari)</summary>لینک را فقط در Safari باز کنید ← دکمه اشتراک‌گذاری ← «Add to Home Screen» ← «Add».</details>
+<details><summary>گزینه نصب دیده نمی‌شود؟</summary>آدرس باید با https شروع شود و لینک را داخل تلگرام یا اینستاگرام باز نکنید؛ آن را در Chrome یا Safari باز کنید.</details></div>
+<div class="pn"><b>📖 راهنمای کامل</b>
+<details><summary>ورود و رمز عبور</summary>رمز موقت فقط برای اولین ورود است و بلافاصله باید رمز دائمی تعیین شود. تغییر رمز از همین صفحه ممکن است.</details>
+<details><summary>اثر انگشت</summary>«فعال‌سازی اثر انگشت» را بزنید و تأیید گوشی را انجام دهید. پیش‌نیاز: قفل صفحه/اثر انگشت در تنظیمات گوشی فعال باشد.</details>
+<details><summary>پشتیبان‌گیری و انتقال</summary>«دریافت نسخه پشتیبان» فایل داده‌ها را ذخیره می‌کند. داده‌ها بین گوشی‌ها همگام نمی‌شوند.</details>
+<details><summary>مالی و ابزارها</summary>در «مالی» درآمد و هزینه را (با پروژه) ثبت کنید؛ تراز در خانه نمایش داده می‌شود. «ابزارها» برآورد بتن، ساندویچ پانل و هزینه را انجام می‌دهد.</details><details><summary>صدور معرفی‌نامه</summary>بخش «نامه‌ها»: شرکت مقصد و افراد را وارد کنید ← «صدور نامه» ← «چاپ / ذخیره PDF». هر نامه خودکار در دفتر بایگانی ثبت می‌شود.</details></div>
+<p class="mu" id="ver"></p><p class="mu">قفل برنامه پس از ۳۰ ثانیه خروج از برنامه خودکار فعال می‌شود. پس از ۵ رمز اشتباه، ۳۰ ثانیه ورود مسدود می‌شود.</p></section>
+</main>
+<nav aria-label="منوی اصلی"><button class="on" data-p="home" onclick="go('home')"><b>⌂</b>خانه</button><button data-p="tasks" onclick="go('tasks')"><b>✓</b>اقدامات</button><button data-p="cal" onclick="go('cal')"><b>📅</b>تقویم</button><button data-p="contacts" onclick="go('contacts')"><b>♙</b>مخاطبین</button><button data-p="projects" onclick="go('projects')"><b>▦</b>پروژه‌ها</button><button data-p="fin" onclick="go('fin')"><b>₮</b>مالی</button><button data-p="tools" onclick="go('tools')"><b>🧮</b>ابزارها</button><button data-p="letters" onclick="go('letters')"><b>✉</b>نامه‌ها</button><button data-p="ai" onclick="go('ai')"><b>🧠</b>هسته</button><button data-p="settings" onclick="go('settings')"><b>⚙</b>تنظیمات</button></nav><datalist id="unl"></datalist><div id="pk" role="dialog" aria-modal="true" aria-label="انتخاب تاریخ شمسی" hidden></div>
+</div>
+
+<script src="js/00-core.js"></script>
+<script src="js/10-auth.js"></script>
+<script src="js/20-calendar.js"></script>
+<script src="js/30-projects.js"></script>
+<script src="js/40-assistant.js"></script>
+<script src="js/50-ui.js"></script>
+<script src="js/60-app.js"></script>
+</body></html>
