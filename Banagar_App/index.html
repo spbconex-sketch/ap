@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14263d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بناگر"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>سامانه مدیریت بناگر</title>
+<style>
+:root{--navy:#14263d;--n2:#203d5d;--or:#ef7d32;--gold:#c9a227;--bg:#f3f6fa;--cd:#fff;--tx:#1c2b3d;--mu:#718096;--ln:#e6ebf1;--gr:#198754;--rd:#c0392b;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08'%3E%3Crect x='9' y='9' width='26' height='26'/%3E%3Crect x='9' y='9' width='26' height='26' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1621;--cd:#16222f;--tx:#e8eef5;--mu:#93a3b5;--ln:#243446}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:13px}
+button{border:0;background:var(--or);color:#fff;padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--ln);border-radius:10px;margin:5px 0 10px;font:inherit;background:var(--cd);color:var(--tx)}
+label{font-size:11px;color:var(--mu)}
+#lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:var(--navy) var(--pat)}
+.lk{width:100%;max-width:340px;text-align:center;color:#fff}.lgx{display:inline-block}.lgx svg,.lgx img{width:100%;height:100%;object-fit:contain;border-radius:14px;display:block}.lk .lgx{width:88px;height:88px;filter:drop-shadow(0 8px 18px #0007)}details{background:#ffffff14;border-radius:12px;padding:10px;margin-top:10px;text-align:right;font-size:12px;line-height:1.9;color:#e8eef5}summary{cursor:pointer;font-weight:700}.pn details{color:var(--tx);background:none;padding:8px 0;margin:0;border-bottom:1px solid var(--ln)}
+.lk h1{margin:12px 0 4px;font-size:28px}.lk p{color:#cbd5e1;font-size:12px;margin:0 0 18px;line-height:1.9}
+.lk input{background:#ffffff14;border-color:#ffffff40;color:#fff;text-align:center}.lk button{width:100%;padding:13px;margin-bottom:8px;font-size:14px}
+.gh{background:transparent!important;border:1px solid #ffffff55!important}#err{color:#ffb4a8;min-height:18px;font-size:12px}
+header{background:var(--navy) var(--pat);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 26px;border-radius:0 0 26px 26px;border-bottom:3px solid var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center}.br{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:800}.br .lgx{width:42px;height:42px}.br small{display:block;font-size:10px;color:#cbd5e1;font-weight:400}
+.gr{margin-top:20px;font-size:12px;color:#dbe5ef}.gr b{display:block;font-size:21px;color:#fff;margin-top:4px}
+main{padding:14px;max-width:900px;margin:auto;padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.sh h2{font-size:15px;margin:0}
+.pill{font-size:10px;background:#fff2e8;color:#bd5b19;padding:5px 9px;border-radius:20px}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mt,.pn{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px}.pn{margin-bottom:12px}
+.mt span{font-size:11px;color:var(--mu)}.mt strong{display:block;font-size:26px;margin:8px 0 4px;color:var(--or)}.mt em{font-size:10px;color:var(--gr);font-style:normal}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.mu{color:var(--mu);font-size:11px}
+.pg{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin:7px 0 12px}.pg span{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--gold))}
+.li{padding:11px 0;border-bottom:1px solid var(--ln)}.li:last-child{border:0}.li small{display:block;color:var(--mu);font-size:10px;margin-top:5px}
+.od{color:var(--rd)}.ok{text-decoration:line-through;opacity:.55}.sm{padding:6px 10px;font-size:11px}.d{background:var(--rd)}.s{background:var(--n2)}
+.pgx{display:none}.pgx.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--cd);border-top:1px solid var(--ln);display:flex;justify-content:space-between;overflow-x:auto;padding:8px 2px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;color:var(--mu);padding:4px 6px;font-size:10px;flex:0 0 auto;min-width:56px}nav button.on{color:var(--or);font-weight:700}nav b{display:block;font-size:17px}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;right:14px;background:var(--navy);color:#fff;padding:12px;border-radius:12px;z-index:30;font-size:12px}
+.paper{background:#fff;color:#14263d;border:1px solid var(--ln);border-top:5px solid var(--or);border-radius:6px;padding:20px;line-height:2;font-size:12px;margin-bottom:12px}
+.lh{display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:10px}.lh .lgx{width:46px;height:46px}.lh small{display:block;font-size:9px;color:#718096}
+.ft{border-top:1px solid #dde;margin-top:14px;padding-top:8px;font-size:9px;color:#718096;text-align:center}.paper h3{text-align:center;margin:8px 0}
+@media(min-width:650px){.g{grid-template-columns:repeat(4,1fr)}}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0;border:0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14263d"/><rect x="14" y="14" width="36" height="36" fill="#ef7d32"/><rect x="14" y="14" width="36" height="36" fill="#c9a227" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="13" fill="#14263d"/><text x="32" y="38" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">ب</text></symbol></svg>
+<div id="toast" hidden></div>
+<div id="lock"><div class="lk"><span class="lgx"></span><h1>بناگر</h1><p id="lm"></p>
+<input id="pw" type="password" placeholder="رمز عبور" autocomplete="current-password"><input id="pw2" type="password" placeholder="تکرار رمز عبور" hidden autocomplete="new-password">
+<button id="go"></button><button id="fp" class="gh" hidden>👆 ورود با اثر انگشت</button><div id="err"></div><details><summary>📖 راهنمای ورود</summary>۱) اولین بار «رمز موقت» را که مدیر سامانه به شما داده وارد کنید؛ بلافاصله رمز دائمی خودتان را (حداقل ۸ نویسه) تعیین می‌کنید.<br>۲) پس از ورود، از «تنظیمات» گزینه «فعال‌سازی اثر انگشت» را بزنید؛ دفعه بعد با اثر انگشت وارد می‌شوید.<br>۳) اگر اثر انگشت نیامد: قفل صفحه و اثر انگشت گوشی باید فعال باشد و برنامه با آدرس https باز شده باشد. رمز همیشه پشتیبان است.<br>۴) پس از ۵ رمز اشتباه، ۳۰ ثانیه ورود بسته می‌شود.<br>۵) فراموشی رمز: دکمه «بازنشانی» همه داده‌ها را پاک می‌کند؛ پس مرتب پشتیبان بگیرید.</details><button id="rs" class="gh" style="font-size:11px;padding:8px;margin-top:10px" hidden>بازنشانی (حذف رمز و داده‌ها)</button></div></div>
+<div id="app" hidden>
+<header><div class="top"><div class="br"><span class="lgx"></span><div>بناگر<small>سامانه یکپارچه مدیریت و اتوماسیون</small></div></div><button class="sm s" onclick="lockUI()">🔒 قفل</button></div>
+<div class="gr"><span id="dt"></span><b>سلام، جناب آقای هادی راد</b><span>مدیرعامل و رئیس هیئت‌مدیره</span></div></header>
+<main>
+<section class="pgx on" id="home"><div class="sh"><h2>نمای کلی سازمان</h2></div><div class="g" id="m"></div>
+<div class="sh"><h2>وضعیت اقدامات</h2></div><div class="pn row" id="dn"></div>
+<div class="sh"><h2>پیشرفت پروژه‌ها</h2><button class="sm" onclick="go('projects')">ویرایش</button></div><div class="pn" id="hb"></div>
+<div class="sh"><h2>اقدامات پیش‌رو</h2></div><div class="pn" id="ht"></div></section>
+<section class="pgx" id="tasks"><div class="sh"><h2>اقدامات و پیگیری‌ها</h2></div><div class="pn">
+<label>عنوان اقدام</label><input id="tt"><div class="g"><div><label>مسئول</label><input id="to"></div><div><label>موعد</label><input id="td" type="date"></div></div>
+<label>مرتبط با شخص / شرکت</label><input id="tp"><button onclick="addT()">ثبت اقدام</button></div><div class="pn" id="tl"></div></section>
+<section class="pgx" id="contacts"><div class="sh"><h2>CRM | مخاطبین</h2></div><div class="pn">
+<input id="cq" placeholder="🔍 جستجو..." oninput="render()"><label>نام</label><input id="cn"><div class="g"><div><label>سمت</label><input id="cr"></div><div><label>تلفن</label><input id="cph" type="tel"></div></div>
+<label>یادداشت آخرین ارتباط</label><input id="cnt"><button onclick="addC()">ثبت مخاطب</button></div><div class="pn" id="cl"></div></section>
+<section class="pgx" id="projects"><div class="sh"><h2>پروژه‌ها و قراردادها</h2><span class="pill">درصد پیشرفت را خودتان ثبت کنید</span></div><div id="pl"></div></section>
+<section class="pgx" id="fin"><div class="sh"><h2>امور مالی</h2><span class="pill">درآمد و هزینه</span></div><div class="g" id="fs"></div><div class="pn" style="margin-top:12px">
+<div class="g"><div><label>نوع</label><select id="fkd"><option value="in">درآمد</option><option value="out">هزینه</option></select></div><div><label>مبلغ (تومان)</label><input id="fam" type="number" min="0"></div></div>
+<label>شرح</label><input id="fnm"><label>پروژه (اختیاری)</label><select id="fpr"></select><button onclick="addF()">ثبت تراکنش</button></div><div class="pn" id="fl"></div></section>
+<section class="pgx" id="tools"><div class="sh"><h2>ابزارهای محاسباتی</h2><span class="pill">برآورد اولیه</span></div>
+<div class="pn"><b>حجم و وزن بتن پیش‌ساخته</b><div class="g"><div><label>طول (m)</label><input id="c1" type="number" step="any"></div><div><label>عرض (m)</label><input id="c2" type="number" step="any"></div><div><label>ضخامت (m)</label><input id="c3" type="number" step="any"></div><div><label>تعداد قطعه</label><input id="c4" type="number" value="1"></div></div><label>چگالی (kg/m³)</label><input id="c5" type="number" value="2400"><button onclick="calc1()">محاسبه</button><p id="r1" class="mu"></p></div>
+<div class="pn"><b>تعداد ساندویچ پانل</b><div class="g"><div><label>مساحت پوشش (m²)</label><input id="p1" type="number" step="any"></div><div><label>درصد ضایعات</label><input id="p4" type="number" value="5"></div><div><label>عرض مفید پانل (m)</label><input id="p2" type="number" step="any" value="1"></div><div><label>طول پانل (m)</label><input id="p3" type="number" step="any"></div></div><button onclick="calc2()">محاسبه</button><p id="r2" class="mu"></p></div>
+<div class="pn"><b>برآورد هزینه از متراژ</b><div class="g"><div><label>متراژ (m²)</label><input id="u1" type="number" step="any"></div><div><label>قیمت واحد (تومان)</label><input id="u2" type="number"></div></div><button onclick="calc3()">محاسبه</button><p id="r3" class="mu"></p></div>
+<p class="mu">این ابزارها فقط برآورد اولیه‌اند و جایگزین محاسبات مهندسی و طراحی نیستند.</p></section>
+<section class="pgx" id="letters"><div class="sh"><h2>نامه‌های رسمی | معرفی‌نامه</h2></div><div class="pn">
+<label>شرکت مقصد</label><input id="lc" placeholder="مثلاً شرکت ..."><label>معرفی‌شوندگان (هر خط: نام – سمت)</label><textarea id="lp" rows="4"></textarea>
+<label>شماره بایگانی امروز (خالی = خودکار)</label><input id="ln" type="number" min="1"><div class="row"><button onclick="issue()">صدور نامه</button><button class="s" onclick="team()">تیم چهارنفره</button></div></div>
+<div id="pp"></div><div id="pr" hidden><button class="s" style="width:100%;margin-bottom:12px" onclick="print()">🖨️ چاپ / ذخیره PDF</button></div>
+<div class="sh"><h2>دفتر بایگانی و پیگیری</h2></div><div class="pn" id="ar"></div></section>
+<section class="pgx" id="settings"><div class="sh"><h2>امنیت و تنظیمات</h2></div><div class="pn"><b>ورود با اثر انگشت</b><p class="mu" id="bs"></p><button id="bb" onclick="bioT()"></button></div>
+<div class="pn"><b>تغییر رمز عبور</b><input id="po" type="password" placeholder="رمز فعلی"><input id="pn" type="password" placeholder="رمز جدید (حداقل ۸ نویسه)"><button onclick="cp()">تغییر رمز</button></div>
+<div class="pn"><b>پشتیبان‌گیری</b><p class="mu">داده‌ها فقط روی همین دستگاه ذخیره می‌شوند و بین گوشی‌ها همگام نیستند.</p><button class="s" onclick="exp()">دریافت نسخه پشتیبان</button></div>
+<div class="pn"><b>🖼️ لوگوی شرکت</b><p class="mu">لوگو در صفحه ورود، سربرگ برنامه و نامه‌ها نمایش داده می‌شود (ترجیحاً PNG مربعی با زمینه شفاف).</p><input type="file" accept="image/*" onchange="logoUp(this.files[0])"><button class="s" onclick="logoDel()">بازگشت به لوگوی پیش‌فرض</button></div>
+<div class="pn"><b>📲 نصب روی صفحه اصلی</b><p class="mu" id="is"></p><button id="ib" hidden>نصب برنامه</button>
+<details><summary>اندروید (Chrome)</summary>لینک برنامه را در Chrome باز کنید ← منوی ⋮ ← «Install app» یا «افزودن به صفحه اصلی» ← تأیید. آیکون روی صفحه اصلی می‌نشیند و برنامه تمام‌صفحه و بدون نوار آدرس باز می‌شود.</details>
+<details><summary>آیفون (Safari)</summary>لینک را فقط در Safari باز کنید ← دکمه اشتراک‌گذاری ← «Add to Home Screen» ← «Add».</details>
+<details><summary>گزینه نصب دیده نمی‌شود؟</summary>آدرس باید با https شروع شود و لینک را داخل تلگرام یا اینستاگرام باز نکنید؛ آن را در Chrome یا Safari باز کنید.</details></div>
+<div class="pn"><b>📖 راهنمای کامل</b>
+<details><summary>ورود و رمز عبور</summary>رمز موقت فقط برای اولین ورود است و بلافاصله باید رمز دائمی تعیین شود. تغییر رمز از همین صفحه ممکن است.</details>
+<details><summary>اثر انگشت</summary>«فعال‌سازی اثر انگشت» را بزنید و تأیید گوشی را انجام دهید. پیش‌نیاز: قفل صفحه/اثر انگشت در تنظیمات گوشی فعال باشد.</details>
+<details><summary>پشتیبان‌گیری و انتقال</summary>«دریافت نسخه پشتیبان» فایل داده‌ها را ذخیره می‌کند. داده‌ها بین گوشی‌ها همگام نمی‌شوند.</details>
+<details><summary>مالی و ابزارها</summary>در «مالی» درآمد و هزینه را (با پروژه) ثبت کنید؛ تراز در خانه نمایش داده می‌شود. «ابزارها» برآورد بتن، ساندویچ پانل و هزینه را انجام می‌دهد.</details><details><summary>صدور معرفی‌نامه</summary>بخش «نامه‌ها»: شرکت مقصد و افراد را وارد کنید ← «صدور نامه» ← «چاپ / ذخیره PDF». هر نامه خودکار در دفتر بایگانی ثبت می‌شود.</details></div>
+<p class="mu">نسخه ۲ · بناگر ۱۴۰۵</p><p class="mu">قفل برنامه پس از ۳۰ ثانیه خروج از برنامه خودکار فعال می‌شود. پس از ۵ رمز اشتباه، ۳۰ ثانیه ورود مسدود می‌شود.</p></section>
+</main>
+<nav><button class="on" data-p="home" onclick="go('home')"><b>⌂</b>خانه</button><button data-p="tasks" onclick="go('tasks')"><b>✓</b>اقدامات</button><button data-p="contacts" onclick="go('contacts')"><b>♙</b>مخاطبین</button><button data-p="projects" onclick="go('projects')"><b>▦</b>پروژه‌ها</button><button data-p="fin" onclick="go('fin')"><b>₮</b>مالی</button><button data-p="tools" onclick="go('tools')"><b>🧮</b>ابزارها</button><button data-p="letters" onclick="go('letters')"><b>✉</b>نامه‌ها</button><button data-p="settings" onclick="go('settings')"><b>⚙</b>تنظیمات</button></nav>
+</div>
+<script>
+const $=i=>document.getElementById(i),L=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const pf=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
+const sh=(d=new Date())=>{const p=Object.fromEntries(pf.formatToParts(d).map(x=>[x.type,x.value]));return{t:p.day+' '+p.month+' ماه '+p.year,y:p.year}};
+const P=['فعال','در انتظار','تکمیل‌شده'],ST=['صادر شد','تحویل شد','در انتظار پاسخ'];
+const D=L('bn_d',null)||{t:[],l:[],c:[
+{n:'دکتر شاهین قاضی‌بیات',r:'سرپرست بازرگانی و جذب سرمایه',nt:'همکار داخلی'},{n:'دکتر مهتا عارفی',r:'کارشناس فروش',nt:'همکار داخلی'},{n:'هانیه جعفری',r:'کارشناس فروش',nt:'همکار داخلی'},
+{n:'دکتر مهدی ریاحی',r:'خلاق بناگر',nt:'پیشنهاد کارخانه نوآوری مشترک'},{n:'مهندس میثم پالیزدار',r:'هم‌بنیان‌گذار مرکز نوآوری نیک',nt:''}],
+p:['مجتمع تغلیظ مس سرِیدون (رامپکو) | فاینال‌بوک و مکاتبات','مجموعه ورزشی فدراسیون سه‌گانه | بسته قرارداد','کارخانه نوآوری مشترک | خلاق بناگر','مرکز نوآوری اقتصاد دیجیتال «نیک»','جذب سرمایه ۱۵۰ میلیارد تومانی','کاتالوگ ۱۴۰۵ و وب‌سایت banagar.com'].map(n=>({n,s:'فعال',p:0}))};
+D.f=D.f||[];const sv=()=>S('bn_d',D);
+function toast(s){const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2600)}
+// ---------- Auth ----------
+let A=L('bn2_auth',null);
+function sha256(m){const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push(n);const fr=x=>(x-Math.floor(x))*4294967296|0,K=P.map(p=>fr(Math.cbrt(p)));let H=P.slice(0,8).map(p=>fr(Math.sqrt(p)));
+const l=m.length,t=(l+9+63>>6<<6),w=new Uint8Array(t);w.set(m);w[l]=128;const dv=new DataView(w.buffer),R=(x,n)=>x>>>n|x<<32-n;dv.setUint32(t-4,l*8);
+for(let o=0;o<t;o+=64){const W=new Int32Array(64);for(let i=0;i<16;i++)W[i]=dv.getInt32(o+4*i);for(let i=16;i<64;i++){const a=W[i-15],b=W[i-2];W[i]=W[i-16]+(R(a,7)^R(a,18)^a>>>3)+W[i-7]+(R(b,17)^R(b,19)^b>>>10)|0}
+let[a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=h+(R(e,6)^R(e,11)^R(e,25))+(e&f^~e&g)+K[i]+W[i]|0,t2=(R(a,2)^R(a,13)^R(a,22))+(a&b^a&c^b&c)|0;h=g;g=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}H=H.map((x,i)=>x+[a,b,c,d,e,f,g,h][i]|0)}
+const out=new Uint8Array(32),ov=new DataView(out.buffer);H.forEach((x,i)=>ov.setInt32(4*i,x));return out}
+const hx=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(''),TH='d475b26880e096db065cec5f51d2a1941bb921e399fa7ecd9510a03f394d4e84';let T=0;
+async function hash(p,salt){const e=new TextEncoder().encode(p);if(window.crypto&&crypto.subtle){const k=await crypto.subtle.importKey('raw',e,'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k,256))}
+let d=new Uint8Array([...e,...salt]);for(let i=0;i<5000;i++)d=sha256(new Uint8Array([...d,...salt]));return b64(d)}
+function lockUI(){$('app').hidden=true;$('lock').hidden=false;$('pw').value=$('pw2').value='';$('err').textContent='';const tm=!A&&!T,f=!A&&T;$('pw2').hidden=!f;$('pw').placeholder=tm?'رمز موقت':f?'رمز جدید (حداقل ۸ نویسه)':'رمز عبور';$('lm').textContent=tm?'ورود اولیه: رمز موقت را وارد کنید؛ سپس رمز دائمی خودتان را تعیین می‌کنید':f?'رمز دائمی جدید خود را تعیین کنید':'برای ورود، رمز عبور را وارد کنید';$('go').textContent=tm?'ورود با رمز موقت':f?'ثبت رمز جدید و ورود':'ورود';$('rs').hidden=!A;$('fp').hidden=!(A&&A.cred);if(A&&A.cred)setTimeout(bio,350)}
+function enter(){$('lock').hidden=true;$('app').hidden=false;$('dt').textContent=sh().t;render()}
+const bad=(lk,e)=>{lk.n++;if(lk.n>=5){lk.t=Date.now()+30000;lk.n=0}S('bn2_lock',lk);e.textContent='رمز عبور نادرست است'};
+$('go').onclick=async()=>{const e=$('err');e.textContent='';try{const lk=L('bn2_lock',{n:0,t:0});if(Date.now()<lk.t)return e.textContent='تلاش بیش از حد؛ '+fa(Math.ceil((lk.t-Date.now())/1000))+' ثانیه صبر کنید';const p=$('pw').value;
+if(!A&&!T){if(hx(sha256(new TextEncoder().encode(p)))===TH){S('bn2_lock',{n:0,t:0});T=1;return lockUI()}return bad(lk,e)}
+if(!A){if(p.length<8)return e.textContent='رمز باید حداقل ۸ نویسه باشد';if(p!==$('pw2').value)return e.textContent='تکرار رمز مطابقت ندارد';const s=rnd(16);A={salt:b64(s),h:await hash(p,s)};S('bn2_auth',A);return enter()}
+if(await hash(p,ub(A.salt))===A.h){S('bn2_lock',{n:0,t:0});enter()}else bad(lk,e)}catch(x){e.textContent='خطا: '+x.message}};
+$('rs').onclick=()=>{if(confirm('همه داده‌ها و رمز حذف می‌شود و با رمز موقت شروع می‌کنید. ادامه؟')){['bn2_auth','bn2_lock','bn_d'].forEach(k=>localStorage.removeItem(k));location.reload()}};
+$('pw').onkeydown=$('pw2').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+async function bio(){try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:ub(A.cred)}],userVerification:'required',timeout:60000}});enter()}catch(e){$('err').textContent='اثر انگشت تأیید نشد؛ با رمز وارد شوید'}}
+$('fp').onclick=bio;
+async function bioT(){if(A.cred){delete A.cred;S('bn2_auth',A);toast('ورود با اثر انگشت غیرفعال شد');return render()}
+try{if(!window.PublicKeyCredential||!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())throw 0;
+const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Banagar'},user:{id:rnd(16),name:'hadi.rad',displayName:'هادی راد'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+A.cred=b64(c.rawId);S('bn2_auth',A);toast('ورود با اثر انگشت فعال شد');render()}catch(e){toast('فعال‌سازی ممکن نشد؛ برنامه باید روی HTTPS باشد و گوشی قفل صفحه/اثر انگشت داشته باشد')}}
+async function cp(){const o=$('po').value,n=$('pn').value;if(await hash(o,ub(A.salt))!==A.h)return toast('رمز فعلی نادرست است');if(n.length<8)return toast('رمز جدید باید حداقل ۸ نویسه باشد');const s=rnd(16);A.salt=b64(s);A.h=await hash(n,s);S('bn2_auth',A);$('po').value=$('pn').value='';toast('رمز عبور تغییر کرد')}
+const LG=()=>{const g=L('bn2_logo',null);return g?'<img alt="" src="'+g+'">':'<svg><use href="#lg"/></svg>'};
+function applyLogo(){document.querySelectorAll('.lk .lgx,.br .lgx').forEach(x=>x.innerHTML=LG())}
+function logoUp(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S('bn2_logo',c.toDataURL('image/png'));applyLogo();toast('لوگو ثبت شد')};im.src=r.result};r.readAsDataURL(f)}
+const logoDel=()=>{localStorage.removeItem('bn2_logo');applyLogo();toast('لوگوی پیش‌فرض بازگردانی شد')};
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('ib').hidden=false});$('ib').onclick=async()=>{ip.prompt();await ip.userChoice;ip=null;$('ib').hidden=true};
+const V=i=>parseFloat($(i).value)||0,nf=x=>x.toLocaleString('fa-IR',{maximumFractionDigits:2});
+function calc1(){const v=V('c1')*V('c2')*V('c3')*(V('c4')||1);$('r1').innerHTML='حجم کل: <b>'+nf(v)+'</b> متر مکعب · وزن تقریبی: <b>'+nf(v*V('c5')/1000)+'</b> تن'}
+function calc2(){const a=V('p1'),w=V('p2')||1,l=V('p3'),s=V('p4');if(!a||!l)return toast('مساحت و طول پانل را وارد کنید');const n=Math.ceil(a/(w*l)*(1+s/100));$('r2').innerHTML='تعداد پانل با '+nf(s)+'٪ ضایعات: <b>'+nf(n)+'</b> عدد · مساحت پانل‌ها: <b>'+nf(n*w*l)+'</b> m²'}
+function calc3(){$('r3').innerHTML='برآورد هزینه: <b>'+nf(V('u1')*V('u2'))+'</b> تومان'}
+function addF(){const a=+$('fam').value;if(!a||a<0)return toast('مبلغ را وارد کنید');D.f.unshift({k:$('fkd').value,a,n:$('fnm').value,p:$('fpr').value,d:sh().t});$('fam').value=$('fnm').value='';sv();render();toast('تراکنش ثبت شد')}
+const dF=i=>{D.f.splice(i,1);sv();render()};
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>30000&&!$('app').hidden)lockUI()});
+// ---------- App ----------
+function go(id){document.querySelectorAll('.pgx').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));scrollTo(0,0)}
+function addT(){const t=$('tt').value.trim();if(!t)return toast('عنوان اقدام را وارد کنید');D.t.unshift({t,o:$('to').value,d:$('td').value,p:$('tp').value,x:0});['tt','to','td','tp'].forEach(i=>$(i).value='');sv();render();toast('اقدام ثبت شد')}
+const tg=i=>{D.t[i].x=!D.t[i].x;sv();render()},dT=i=>{D.t.splice(i,1);sv();render()};
+function addC(){const n=$('cn').value.trim();if(!n)return toast('نام مخاطب را وارد کنید');D.c.unshift({n,r:$('cr').value,ph:$('cph').value,nt:$('cnt').value});['cn','cr','cph','cnt'].forEach(i=>$(i).value='');sv();render();toast('مخاطب ثبت شد')}
+const dC=i=>{D.c.splice(i,1);sv();render()};
+const team=()=>$('lp').value='دکتر شاهین قاضی‌بیات – سرپرست بازرگانی و جذب سرمایه\nدکتر مهتا عارفی – کارشناس فروش\nهانیه جعفری – کارشناس فروش\nهادی راد – مدیرعامل و رئیس هیئت‌مدیره';
+function issue(){const co=$('lc').value.trim(),ps=$('lp').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!co||!ps.length)return toast('شرکت مقصد و حداقل یک نفر را وارد کنید');
+const d=new Date(),iso=d.toLocaleDateString('en-CA'),n=+$('ln').value||D.l.filter(l=>l.iso===iso).length+1,x=sh(d);
+D.l.unshift({no:'ش.ب/'+x.y+'/'+fa(String(n).padStart(3,'0')),date:x.t,iso,co,ps,sub:ps.length>1?'معرفی‌نامه همکاران':'معرفی‌نامه '+ps[0].split('–')[0].trim(),st:0});$('ln').value='';sv();render();view(0);toast('نامه صادر و در دفتر بایگانی ثبت شد')}
+function view(i){const l=D.l[i],m=l.ps.length>1;$('pp').innerHTML=`<div class="paper"><div class="lh"><span class="lgx">${LG()}</span><div><b>شرکت مهندسی بناگر</b><small>ISO 9001 · ISO 14001 · ISO 10002 · OHSAS 18001</small></div></div>
+<div class="row"><span>شماره نامه: <bdi>${esc(l.no)}</bdi></span><span>تاریخ: ${esc(l.date)}</span></div><h3>معرفی‌نامه</h3><p>ریاست محترم شرکت ${esc(l.co)}<br>با سلام و احترام،</p>
+<p>${m?'بدین وسیله همکاران زیر از شرکت بناگر، به نمایندگی از سوی این شرکت به آن مجموعه محترم معرفی می‌گردند:':'بدین وسیله '+esc(l.ps[0].replace('–','، '))+' شرکت بناگر، به نمایندگی از سوی این شرکت به آن مجموعه محترم معرفی می‌گردند.'}</p>
+${m?'<ol>'+l.ps.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':''}<p>امید است همکاری فی‌مابین موجب ارتقای اهداف متعالی هر دو سازمان گردد.</p><p>با تقدیم احترام<br><b>هادی راد</b><br>مدیرعامل و رئیس هیئت‌مدیره شرکت بناگر</p>
+<div class="ft">تهران، میدان ونک، خیابان ملاصدرا، کوچه یکم، پلاک ۱۲ · ۰۲۱۴۳۰۷۸۰۰۰ · ۰۹۱۲۴۸۴۸۰۴۸<br>www.banagar.com · info@banagar.com</div></div>`;$('pr').hidden=false;$('pp').scrollIntoView({behavior:'smooth'})}
+const stN=i=>{D.l[i].st=(D.l[i].st+1)%3;sv();render()};
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='banagar-backup.json';a.click()}
+function render(){const fi=D.f.filter(x=>x.k==='in').reduce((s,x)=>s+x.a,0),fo=D.f.filter(x=>x.k==='out').reduce((s,x)=>s+x.a,0),fm=x=>(Math.round(x/1e5)/10)+' م.ت',td=new Date().toLocaleDateString('en-CA'),op=D.t.filter(t=>!t.x),dn=D.t.length-op.length,od=op.filter(t=>t.d&&t.d<td).length,pc=D.t.length?Math.round(dn*100/D.t.length):0,ac=D.p.filter(p=>p.s===P[0]).length;
+$('m').innerHTML=[['پروژه‌های فعال',ac,'از '+fa(D.p.length)+' پروژه'],['اقدامات باز',op.length,fa(od)+' معوق'],['مخاطبین',D.c.length,'پرونده CRM'],['نامه‌های صادرشده',D.l.length,'دفتر بایگانی'],['تراز مالی',fm(fi-fo),'میلیون تومان'],['هزینه‌ها',fm(fo),'ثبت‌شده']].map(a=>`<div class="mt"><span>${a[0]}</span><strong>${fa(a[1])}</strong><em>${a[2]}</em></div>`).join('');
+$('dn').innerHTML=`<svg viewBox="0 0 100 100" width="96" height="96"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ln)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--or)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${pc*2.513} 251.3" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">${fa(pc)}٪</text></svg><div style="flex:1"><b>نرخ انجام اقدامات</b><p class="mu">${fa(dn)} انجام‌شده از ${fa(D.t.length)} اقدام ثبت‌شده<br>${fa(od)} اقدام از موعد گذشته</p></div>`;
+$('hb').innerHTML=D.p.map(p=>`<div class="row"><span>${esc(p.n.split('|')[0])}</span><b>${fa(p.p)}٪</b></div><div class="pg"><span style="width:${p.p}%"></span></div>`).join('');
+const nx=[...op].sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).slice(0,4);$('ht').innerHTML=nx.map(t=>`<div class="li"><b>${esc(t.t)}</b><small>${esc(t.o||'بدون مسئول')} · ${t.d?new Date(t.d).toLocaleDateString('fa-IR'):'بدون موعد'}</small></div>`).join('')||'<span class="mu">اقدام بازی وجود ندارد.</span>';
+$('tl').innerHTML=D.t.map((t,i)=>`<div class="li"><div class="row"><b class="${t.x?'ok':t.d&&t.d<td?'od':''}">${esc(t.t)}</b><span><button class="sm" onclick="tg(${i})">${t.x?'بازگشایی':'انجام شد'}</button> <button class="sm d" onclick="dT(${i})">✕</button></span></div><small>مسئول: ${esc(t.o||'—')} · موعد: ${t.d?new Date(t.d).toLocaleDateString('fa-IR'):'—'} · مرتبط: ${esc(t.p||'—')}</small></div>`).join('')||'<span class="mu">هنوز اقدامی ثبت نشده است.</span>';
+const q=$('cq').value.trim();$('cl').innerHTML=D.c.map((c,i)=>[c,i]).filter(([c])=>!q||(c.n+c.r).includes(q)).map(([c,i])=>`<div class="li"><div class="row"><b>${esc(c.n)}</b><span>${c.ph?`<a href="tel:${esc(c.ph)}"><button class="sm s">📞</button></a> `:''}<button class="sm d" onclick="dC(${i})">✕</button></span></div><small>${esc(c.r||'—')} · ${esc(c.nt||'بدون یادداشت')}</small></div>`).join('')||'<span class="mu">مخاطبی یافت نشد.</span>';
+$('pl').innerHTML=D.p.map((p,i)=>`<div class="pn"><div class="row"><b>${esc(p.n)}</b><b style="color:var(--or)">${fa(p.p)}٪</b></div><div class="pg"><span style="width:${p.p}%"></span></div><input type="range" min="0" max="100" step="5" value="${p.p}" onchange="D.p[${i}].p=+this.value;sv();render()"><select onchange="D.p[${i}].s=this.value;sv();render()">${P.map(s=>`<option ${s===p.s?'selected':''}>${s}</option>`).join('')}</select></div>`).join('');
+$('ar').innerHTML=D.l.map((l,i)=>`<div class="li"><div class="row"><b><bdi>${esc(l.no)}</bdi></b><span><button class="sm s" onclick="view(${i})">مشاهده</button> <button class="sm" onclick="stN(${i})">${ST[l.st]}</button></span></div><small>${esc(l.date)} · مخاطب: شرکت ${esc(l.co)} · موضوع: ${esc(l.sub)}</small></div>`).join('')||'<span class="mu">هنوز نامه‌ای صادر نشده است.</span>';
+$('fs').innerHTML=[['درآمد',fi],['هزینه',fo],['تراز',fi-fo]].map(a=>`<div class="mt"><span>${a[0]}</span><strong style="font-size:16px">${nf(a[1])}</strong><em>تومان</em></div>`).join('');
+{const cur=$('fpr').value;$('fpr').innerHTML='<option value="">بدون پروژه</option>'+D.p.map(p=>{const n=esc(p.n.split('|')[0].trim());return`<option value="${n}">${n}</option>`}).join('');$('fpr').value=cur}
+$('fl').innerHTML=D.f.map((f,i)=>`<div class="li"><div class="row"><b style="color:${f.k==='in'?'var(--gr)':'var(--rd)'}">${f.k==='in'?'＋':'－'} ${nf(f.a)} تومان</b><button class="sm d" onclick="dF(${i})">✕</button></div><small>${esc(f.n||'بدون شرح')} · ${esc(f.p||'بدون پروژه')} · ${esc(f.d)}</small></div>`).join('')||'<span class="mu">هنوز تراکنشی ثبت نشده است.</span>';
+$('is').textContent=matchMedia('(display-mode: standalone)').matches?'برنامه به صورت نصب‌شده اجرا می‌شود ✓':'برنامه هنوز روی صفحه اصلی نصب نشده است؛ راهنمای زیر را ببینید.';$('bs').textContent=A&&A.cred?'فعال است؛ هنگام ورود، اثر انگشت یا قفل بیومتریک گوشی درخواست می‌شود.':'غیرفعال است. پس از فعال‌سازی، با اثر انگشت وارد می‌شوید و رمز عبور همچنان پشتیبان است.';$('bb').textContent=A&&A.cred?'غیرفعال‌سازی اثر انگشت':'فعال‌سازی اثر انگشت'}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+applyLogo();lockUI();
+</script></body></html>
