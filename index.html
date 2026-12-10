@@ -2079,7 +2079,7 @@ $('ob11').remove();bizApply();lic11Start();lic11Chk();toast('اتوماسیون 
 function biz11Boot(){if(!BZ){OB={s:0,t:BIZ11[0],a:{}};ob11()}else bizApply()}
 /* v11 · license & payment */
 const PUB11={"kty":"EC","x":"2pzaX7Uv6b4jou55yifSha_qsXlhOa7bV_43JKqhjpU","y":"L0wkwkeqGsTCs_FStSSyjwi09s697rYVDrkLlJm6xeU","crv":"P-256","ext":true};
-let SELL={card:'6037-0000-0000-0000',owner:'نام صاحب حساب',wa:'989124848048',bale:'',trial:7,plans:[{id:'6m',n:'اشتراک ۶ ماهه',days:183,price:2400000},{id:'12m',n:'اشتراک ۱ ساله',days:365,price:3900000}]};
+let SELL={card:'6219861445646739',هادی راد:'نام صاحب حساب',wa:'989124848048',bale:'',trial:7,plans:[{id:'6m',n:'اشتراک ۶ ماهه',days:183,price:19000000},{id:'12m',n:'اشتراک ۱ ساله',days:365,price:9500000}]};
 fetch('sale-config.json').then(r=>r.ok?r.json():0).then(j=>{if(j)SELL={...SELL,...j}}).catch(()=>{});
 const b64u11=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 function devId(){let d=localStorage.getItem('bn11_dev');if(!d){d='D-'+[...crypto.getRandomValues(new Uint8Array(5))].map(x=>(x%36).toString(36)).join('').toUpperCase();localStorage.setItem('bn11_dev',d)}return d}
